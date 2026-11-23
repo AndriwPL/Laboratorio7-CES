@@ -1,0 +1,4 @@
+
+2026-11-23T17:03:06.336219200 | Cuenta creada | Titular: Ana | Saldo inicial: S/ 1000
+2026-11-23T17:03:25.210525100 | Titular: Ana | Deposito: S/ 200 | Saldo actual: S/ 1200
+2026-11-23T17:04:40.461492900 | Titular: Ana | Retiro: S/ 150 | Saldo actual: S/ 1050
