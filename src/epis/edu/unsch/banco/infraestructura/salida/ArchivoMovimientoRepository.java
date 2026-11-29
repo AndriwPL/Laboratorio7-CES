@@ -1,6 +1,7 @@
-package pe.edu.unsch.banco.infraestructura;
+package epis.edu.unsch.banco.infraestructura.salida;
 
-import pe.edu.unsch.banco.aplicacion.MovimientoRepository;
+import epis.edu.unsch.banco.aplicacion.puertos.MovimientoRepository;
+
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
