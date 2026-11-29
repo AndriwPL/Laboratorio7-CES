@@ -1,9 +1,12 @@
-package pe.edu.unsch.banco.aplicacion;
+package epis.edu.unsch.banco.aplicacion;
 
-import pe.edu.unsch.banco.dominio.CuentaBancaria;
+import epis.edu.unsch.banco.aplicacion.puertos.CuentaUseCase;
+import epis.edu.unsch.banco.aplicacion.puertos.MovimientoRepository;
+import epis.edu.unsch.banco.dominio.CuentaBancaria;
+
 import java.math.BigDecimal;
 
-public class CuentaService {
+public class CuentaService implements CuentaUseCase {
     private CuentaBancaria cuenta;
     private final MovimientoRepository repository;
 
@@ -11,6 +14,7 @@ public class CuentaService {
         this.repository = repository;
     }
 
+    @Override
     public void registrarCuenta(String titular, BigDecimal saldoInicial) {
         if (this.cuenta != null) {
             throw new IllegalStateException("Ya existe una cuenta activa. No se puede reemplazar.");
@@ -22,6 +26,7 @@ public class CuentaService {
         );
     }
 
+    @Override
     public void depositar(BigDecimal monto) {
         validarCuentaActiva();
         cuenta.depositar(monto);
@@ -32,6 +37,7 @@ public class CuentaService {
         );
     }
 
+    @Override
     public void retirar(BigDecimal monto) {
         validarCuentaActiva();
         cuenta.retirar(monto);
@@ -42,9 +48,16 @@ public class CuentaService {
         );
     }
 
-    public String consultarSaldo() {
+    @Override
+    public BigDecimal consultarSaldo() {
         validarCuentaActiva();
-        return "Titular: " + cuenta.getTitular() + "\nSaldo: S/ " + cuenta.getSaldo();
+        return cuenta.getSaldo();
+    }
+
+    @Override
+    public String consultarTitular() {
+        validarCuentaActiva();
+        return cuenta.getTitular();
     }
 
     private void validarCuentaActiva() {

@@ -3,7 +3,7 @@
 ## Requisitos e instrucciones de ejecución
 1. Tener instalado **JDK 17 o superior** e **IntelliJ IDEA**.
 2. Abrir el proyecto y verificar la estructura de paquetes bajo `pe.edu.unsch.banco`.
-3. Ejecutar la clase `pe.edu.unsch.banco.Main`.
+3. Ejecutar la clase `epis.edu.unsch.banco.infraestructura.entrada.Main`.
 4. Utilizar las 5 opciones del menú: registrar, depositar, retirar, consultar saldo y salir.
 
 ## Estructura del proyecto

@@ -1,4 +1,4 @@
-package pe.edu.unsch.banco.dominio;
+package epis.edu.unsch.banco.dominio;
 
 import java.math.BigDecimal;
 
